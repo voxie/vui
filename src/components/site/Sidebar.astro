@@ -4,8 +4,7 @@ import Logo from '@ui/Logo.vue';
 import Select from '@ui/Select.vue';
 import { withBase } from '@lib/base';
 
-// By title, the text a reader scans. Sections keep their own order below.
-const docs = (await getCollection('docs')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const docs = await getCollection('docs');
 const skills = (await getCollection('skills')).sort((a, b) => a.id.localeCompare(b.id));
 
 // Directory names don't sort into a reading order, and the sections build on
@@ -21,15 +20,23 @@ const sections = [...new Set(docs.map((entry) => entry.id.split('/')[0]))].sort(
   (a, b) => rank(a) - rank(b) || a.localeCompare(b),
 );
 
+// By title, the text a reader scans. Foundations reads in sequence, so it
+// keeps its `order`.
+const pages = (section: string) =>
+  docs
+    .filter((entry) => entry.id.split('/')[0] === section)
+    .sort(
+      (a, b) =>
+        (section === 'foundations' ? a.data.order - b.data.order : 0) || a.data.title.localeCompare(b.data.title),
+    );
+
 // Built once and rendered twice, as the wide column and as the narrow select.
 // Labels are capitalized here and not with `capitalize`, so both get the same
 // text. The intro lives outside, behind the mark.
 const groups = [
   ...sections.map((section) => ({
     label: section.charAt(0).toUpperCase() + section.slice(1),
-    links: docs
-      .filter((entry) => entry.id.split('/')[0] === section)
-      .map((entry) => ({ href: withBase(`/docs/${entry.id}`), title: entry.data.title })),
+    links: pages(section).map((entry) => ({ href: withBase(`/docs/${entry.id}`), title: entry.data.title })),
   })),
   {
     label: 'Skills',
