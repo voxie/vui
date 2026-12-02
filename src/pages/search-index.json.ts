@@ -77,7 +77,7 @@ export const GET: APIRoute = async () => {
 		return i === -1 ? sectionOrder.length : i;
 	};
 	const docs = (await getCollection('docs')).sort(
-		(a, b) => rank(a.id) - rank(b.id) || a.data.order - b.data.order || a.id.localeCompare(b.id),
+		(a, b) => rank(a.id) - rank(b.id) || a.data.title.localeCompare(b.data.title),
 	);
 	const skills = (await getCollection('skills')).sort((a, b) => a.id.localeCompare(b.id));
 

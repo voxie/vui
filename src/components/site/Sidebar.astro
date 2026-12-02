@@ -4,7 +4,8 @@ import Logo from '@ui/Logo.vue';
 import Select from '@ui/Select.vue';
 import { withBase } from '@lib/base';
 
-const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+// By title, the text a reader scans. Sections keep their own order below.
+const docs = (await getCollection('docs')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const skills = (await getCollection('skills')).sort((a, b) => a.id.localeCompare(b.id));
 
 // Directory names don't sort into a reading order, and the sections build on
