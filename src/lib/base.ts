@@ -1,6 +1,6 @@
 // Astro serves everything under `base` (see astro.config.mjs). Templates are
 // written against the site root, so root-relative paths pass through here
-// where they land in an href or src. Pure, so the rehype plugin below can
+// where they land in an href or src. Pure, so the hast plugin below can
 // share it from the config.
 export function applyBase(base: string, path: string): string {
 	if (!path.startsWith('/') || path.startsWith('//')) return path;
@@ -20,19 +20,31 @@ export function withBase(path: string): string {
 // Rewrites root-relative hrefs in Markdown and MDX output, so prose can keep
 // linking to `/docs/...`. Covers plain `<a>` and the href attribute on JSX
 // components like `<Button href="/docs/...">`.
-export function rehypeBaseLinks({ base = '/' } = {}) {
-	const visit = (node: any) => {
-		if (node.type === 'element' && typeof node.properties?.href === 'string') {
-			node.properties.href = applyBase(base, node.properties.href);
-		}
-		if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
-			for (const attr of node.attributes ?? []) {
-				if (attr.type === 'mdxJsxAttribute' && attr.name === 'href' && typeof attr.value === 'string') {
-					attr.value = applyBase(base, attr.value);
-				}
-			}
-		}
-		node.children?.forEach(visit);
+export function hastBaseLinks({ base = '/' } = {}) {
+	const isHref = (attr: any) => attr.type === 'mdxJsxAttribute' && attr.name === 'href' && typeof attr.value === 'string';
+	const jsx = {
+		filter: [],
+		visit(node: any, ctx: any) {
+			if (!node.attributes.some(isHref)) return;
+			// `setAttribute` would move the href to the end, past any spread.
+			ctx.setField(
+				node,
+				'attributes',
+				node.attributes.map((attr: any) => (isHref(attr) ? { ...attr, value: applyBase(base, attr.value) } : attr)),
+			);
+		},
 	};
-	return (tree: any) => visit(tree);
+	return {
+		name: 'base-links',
+		element: {
+			filter: ['a'],
+			visit(node: any, ctx: any) {
+				if (typeof node.properties.href === 'string') {
+					ctx.setProperty(node, 'href', applyBase(base, node.properties.href));
+				}
+			},
+		},
+		mdxJsxFlowElement: jsx,
+		mdxJsxTextElement: jsx,
+	};
 }
