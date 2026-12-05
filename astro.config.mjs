@@ -3,15 +3,17 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import { satteri } from '@astrojs/markdown-satteri';
+
 import mdx from '@astrojs/mdx';
 
 import vue from '@astrojs/vue';
 
-import { rehypeBaseLinks } from './src/lib/base.ts';
+import { hastBaseLinks } from './src/lib/base.ts';
 
 // GitHub Pages serves a project repo under its name and redirects to the
 // slashed URL, so hrefs are built slashed. Templates use `withBase` from
-// `src/lib/base.ts`, prose gets the prefix from the rehype plugin. Base stays
+// `src/lib/base.ts`, prose gets the prefix from the hast plugin. Base stays
 // on in dev so a missed prefix breaks locally.
 //
 // PR previews publish into a subfolder of the same Pages site, so the base is
@@ -37,7 +39,7 @@ export default defineConfig({
   },
 
   markdown: {
-    rehypePlugins: [[rehypeBaseLinks, { base }]],
+    processor: satteri({ hastPlugins: [hastBaseLinks({ base })] }),
   },
 
   vite: {
