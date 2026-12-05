@@ -68,6 +68,41 @@
 <p>Every row is a real <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code>, so once the panel is open its rows join the tab order. There are no arrow keys and no <code>role=&quot;menu&quot;</code>, deliberately. This is a disclosure, a button revealing a short list of controls, and <kbd>Tab</kbd> moves through everything. <code>role=&quot;menu&quot;</code> would commit it to application-menu semantics and the keyboard contract that comes with them.</p>
 <p>Closing with <kbd>Esc</kbd> hands focus back to the control that opened it, when focus was inside.</p>
 <h2 id="contrast">Contrast</h2>
-<table><thead><tr><th>Element</th><th>On</th><th>WCAG 2.x</th></tr></thead><tbody><tr><td>black label</td><td>white</td><td>21:1</td></tr><tr><td>black label, hover</td><td>slate-50</td><td>20.1:1</td></tr><tr><td>black label, pressed</td><td>slate-100</td><td>19.2:1</td></tr><tr><td>disabled label</td><td>white</td><td>3.9:1</td></tr><tr><td>slate-200 divider</td><td>white</td><td>1.2:1</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>On</th>
+<th>WCAG 2.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>black label</td>
+<td>white</td>
+<td>21:1</td>
+</tr>
+<tr>
+<td>black label, hover</td>
+<td>slate-50</td>
+<td>20.1:1</td>
+</tr>
+<tr>
+<td>black label, pressed</td>
+<td>slate-100</td>
+<td>19.2:1</td>
+</tr>
+<tr>
+<td>disabled label</td>
+<td>white</td>
+<td>3.9:1</td>
+</tr>
+<tr>
+<td>slate-200 divider</td>
+<td>white</td>
+<td>1.2:1</td>
+</tr>
+</tbody>
+</table>
 <p>The labels clear AA with room to spare, at rest and in both states. The disabled row runs at 3.9:1, which is under AA for text. Disabled controls are exempt, and the row also loses its pointer, so the fade is never the only cue.</p>
 <p>The divider is far under, and it isn’t asked to carry meaning. The rows are told apart by their padding and the panel is told apart from the page by its border and shadow, not by the line between rows.</p></div><nav data-toc-box class="hidden lg:block not-prose w-56 shrink-0 pl-12 xl:pl-16 self-start sticky top-16 xl:top-24 text-sm text-slate-700"><div data-toc class="w-64 lg:max-w-[max(11rem,50cqw_-_19rem)] xl:max-w-[max(10rem,50cqw_-_20rem)] max-h-[calc(100dvh-4rem)] xl:max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-y-contain pb-8"><h3 class="font-extrabold text-slate-800">On this page</h3><ul class="mt-3 border-l border-l-slate-400/50"><li><a href="#examples" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500">Examples</a></li><li><a href="#the-control" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">The control</a></li><li><a href="#items" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Items</a></li><li><a href="#placement" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Placement</a></li><li><a href="#in-a-list-row" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">In a list row</a></li><li><a href="#rendering-at-the-end-of-body" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Rendering at the end of body</a></li><li><a href="#long-menus" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Long menus</a></li><li><a href="#disabled" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Disabled</a></li><li><a href="#interaction" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500">Interaction</a></li><li><a href="#contrast" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500">Contrast</a></li></ul></div></nav><script type="module">var e=[...document.querySelectorAll(`[data-toc-link]`)],t=document.querySelector(`[data-scroll-root]`);if(e.length&&t){let n=new Map(e.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),r=[...n.keys()].map(e=>document.getElementById(e)).filter(e=>!!e),i=e=>{for(let[t,r]of n)t===e?r.setAttribute(`aria-current`,`true`):r.removeAttribute(`aria-current`)},a=()=>{let e=t.getBoundingClientRect().top+96,n=r[0];for(let t of r)if(t.getBoundingClientRect().top<=e)n=t;else break;n&&i(n.id)};t.addEventListener(`scroll`,a,{passive:!0}),a()}</script></div></main></div></div><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).only=e,window.dispatchEvent(new Event(`astro:only`))})();</script><astro-island uid="Z1Vqwul" component-url="/vui/_astro/SearchPalette.BAtIZYMo.js" component-export="default" renderer-url="/vui/_astro/client.B805f8dg.js" props="{&quot;indexUrl&quot;:[0,&quot;/vui/search-index.json&quot;]}" ssr client="only" opts="{&quot;name&quot;:&quot;SearchPalette&quot;,&quot;value&quot;:&quot;vue&quot;}"></astro-island></body></html>

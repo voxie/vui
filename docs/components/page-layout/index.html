@@ -18,12 +18,58 @@
 <h2 id="examples">Examples</h2>
 <h3 id="layout">Layout</h3>
 <p>The <code>layout</code> prop picks the arrangement of the content. The choices are <code>base</code> (the default), <code>grid</code>, <code>create</code>, and <code>sidebar</code>. Each one is shown live on <a href="/vui/docs/patterns/page-structure/">Page Structure</a>.</p>
-<table><thead><tr><th><code>layout</code></th><th>Content</th></tr></thead><tbody><tr><td><code>base</code></td><td>A plain block. The content brings its own spacing.</td></tr><tr><td><code>grid</code></td><td>A 12-column grid. Each child carries its own <code>col-span-*</code>.</td></tr><tr><td><code>create</code></td><td>A centered flex column. The header centers too.</td></tr><tr><td><code>sidebar</code></td><td>The <code>sidebar</code> slot beside a flex column, in a row from <code>md</code> up. Below that the sidebar stacks above the content.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th><code>layout</code></th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base</code></td>
+<td>A plain block. The content brings its own spacing.</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>A 12-column grid. Each child carries its own <code>col-span-*</code>.</td>
+</tr>
+<tr>
+<td><code>create</code></td>
+<td>A centered flex column. The header centers too.</td>
+</tr>
+<tr>
+<td><code>sidebar</code></td>
+<td>The <code>sidebar</code> slot beside a flex column, in a row from <code>md</code> up. Below that the sidebar stacks above the content.</td>
+</tr>
+</tbody>
+</table>
 <p><code>base</code> is the plain single column for a list, a detail page, or a dashboard that doesn’t need the grid. <code>grid</code> is the 12-column grid. <code>create</code> is for create forms only, since it centers the heading as well as the content. <code>sidebar</code> is for a page with section links or filters.</p>
 <p>The <code>grid</code>, <code>create</code>, and <code>sidebar</code> layouts space their children with <code>gap-4 md:gap-6 xl:gap-8</code>. The sidebar is <code>w-48</code> at <code>md</code> and <code>w-64</code> at <code>lg</code>, and the content column takes the remaining width.</p>
 <h3 id="size">Size</h3>
 <p>The <code>size</code> prop picks the cap on the page width. The choices are <code>xl</code> (the default), <code>2xl</code>, and <code>full</code>.</p>
-<table><thead><tr><th><code>size</code></th><th>Width</th></tr></thead><tbody><tr><td><code>xl</code></td><td>Tailwind’s <code>container</code>, capped at 1280px</td></tr><tr><td><code>2xl</code></td><td>Tailwind’s <code>container</code>, capped at 1536px</td></tr><tr><td><code>full</code></td><td>The whole window</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th><code>size</code></th>
+<th>Width</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xl</code></td>
+<td>Tailwind’s <code>container</code>, capped at 1280px</td>
+</tr>
+<tr>
+<td><code>2xl</code></td>
+<td>Tailwind’s <code>container</code>, capped at 1536px</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>The whole window</td>
+</tr>
+</tbody>
+</table>
 <p><code>xl</code> is the normal page width, including a sidebar page whose sidebar is section navigation. <code>2xl</code> is for a sidebar page whose sidebar is a filter panel, like the analytics pages, so the charts and tables beside the filters keep their room. <code>full</code> drops the cap for screens that need the whole window, like Message Hub and the kiosk lists.</p>
 <p>The side padding is 16px, then 24px from <code>sm</code>. At <code>xl</code> the padding drops from the <code>2xl</code> breakpoint, where the cap already leaves a margin.</p>
 <h3 id="header">Header</h3>

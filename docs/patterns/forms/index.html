@@ -10,7 +10,36 @@
 <h2 id="anatomy">Anatomy</h2>
 <p>A field is up to five parts, top to bottom.</p>
 <div class="rounded-2xl p-4 sm:p-6 bg-slate-50 border border-white shadow-sm relative"><!--[--><div class="not-prose"><div><label for="s0-2" class="text-sm flex items-center gap-1.5 font-sans font-extrabold text-slate-800">Message <!----></label><div id="s0-1" class="text-sm mb-2 font-sans font-normal text-slate-500">Sent to every contact in the selected segments.</div><div class="relative"><!----><textarea id="s0-2" rows="3" aria-describedby="s0-1" class="w-full appearance-none border border-solid bg-white font-sans leading-tight outline-blue-600 transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500 disabled:shadow-none disabled:hover:shadow-none rounded-lg text-sm shadow-none py-[10.25px] block max-h-[50vh] overflow-auto resize-y supports-[field-sizing:content]:field-sizing-content supports-[field-sizing:content]:resize-none border-slate-200 text-slate-900" style="padding-inline-start:16px;padding-inline-end:16px;min-height:calc(3 * 1.25em + 22.5px);"></textarea><!----><!----></div><div class="mt-2 px-0.5"><div><div class="flex h-1 w-full gap-0.5 overflow-hidden rounded-xs"><div class="bg-slate-500 h-1 min-w-[4px] shrink-0" style="width:0%;"></div><div class="grow bg-slate-500/20"></div></div><div class="mt-1 text-xs text-slate-500"><span class="">0</span> of 160 characters</div></div></div><!----><div class="mt-2 flex gap-1.5 px-0.5 text-xs text-slate-600"><span class="contents"><i class="fa-solid fa-circle-info mt-0.5" aria-hidden="true"></i></span><div><!--[--><!--]--> Links count as 23 characters once shortened.</div></div></div></div><!--]--></div>
-<table><thead><tr><th>Part</th><th>What it holds</th></tr></thead><tbody><tr><td><strong>Label</strong></td><td>What this field is. Always there, apart from the compact case below.</td></tr><tr><td><strong>Description</strong></td><td>What the label can’t hold. Only when the field needs it.</td></tr><tr><td>The control</td><td>The field itself.</td></tr><tr><td><strong>Counter</strong></td><td>A bar and a count, for a field with a length limit. See <a href="/vui/docs/components/char-counter/">Char Counter</a>.</td></tr><tr><td><strong>Message</strong></td><td>The validation message, or the details line. Rose with a warning mark when the field is in error, slate with an info mark otherwise.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Label</strong></td>
+<td>What this field is. Always there, apart from the compact case below.</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>What the label can’t hold. Only when the field needs it.</td>
+</tr>
+<tr>
+<td>The control</td>
+<td>The field itself.</td>
+</tr>
+<tr>
+<td><strong>Counter</strong></td>
+<td>A bar and a count, for a field with a length limit. See <a href="/vui/docs/components/char-counter/">Char Counter</a>.</td>
+</tr>
+<tr>
+<td><strong>Message</strong></td>
+<td>The validation message, or the details line. Rose with a warning mark when the field is in error, slate with an info mark otherwise.</td>
+</tr>
+</tbody>
+</table>
 <p>Label and description are props on the control rather than a component you stack above it. A field that renders itself whole is a field nobody can forget to label.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="html"><code><span class="line"><span style="color:#E1E4E8">&lt;</span><span style="color:#85E89D">Input</span></span>
 <span class="line"><span style="color:#B392F0">  v-model</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">&quot;message&quot;</span></span>

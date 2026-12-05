@@ -9,14 +9,39 @@
 						prose-lead:text-slate-500 prose-a:text-sky-700 prose-hr:border-slate-300"><div class="max-w-2xl mx-auto lg:max-w-none lg:flex lg:justify-center"><div class="min-w-0 lg:w-full lg:max-w-2xl"><h1 class="">Typography</h1><p>Most of the type here is working type, the dense UI of an application rather than reading material. So the default is <code>text-sm</code>, not <code>text-base</code>. The scale goes down from there before it goes up. Reach for <code>xs</code> or <code>2xs</code> when a surface needs to hold more.</p>
 <h2 id="typeface">Typeface</h2>
 <p>The typeface is Inter, a workhorse drawn for interfaces. It’s self-hosted as a variable font across the full 100–900 weight axis, so any weight costs the same as any other.</p>
-<div class="rounded-2xl p-4 sm:p-6 bg-white shadow-sm relative not-prose"><!--[--><p class="text-3xl font-extrabold">Handgloves</p><p class="mt-1 text-sm text-slate-500">Inter Variable · <code class="text-xs">—font-sans</code></p><!--]--></div>
+<div class="rounded-2xl p-4 sm:p-6 bg-white shadow-sm relative not-prose"><!--[--><p class="text-3xl font-extrabold">Handgloves</p><p class="mt-1 text-sm text-slate-500">Inter Variable · <code class="text-xs">--font-sans</code></p><!--]--></div>
 <h2 id="scale">Scale</h2>
 <div class="rounded-2xl p-4 sm:p-6 bg-white shadow-sm relative not-prose grid grid-cols-[max-content_max-content_max-content_1fr] items-baseline gap-x-6 gap-y-5"><!--[--><p class="text-5xl font-extrabold leading-none">5xl</p><code class="text-xs">text-5xl</code><span class="text-xs text-slate-500">48px</span><span class="text-sm">Stat callouts. Simple numbers shown very large.</span><p class="text-3xl font-extrabold leading-none">3xl</p><code class="text-xs">text-3xl</code><span class="text-xs text-slate-500">30px</span><span class="text-sm">Page headings.</span><p class="text-xl font-extrabold leading-snug">xl</p><code class="text-xs">text-xl</code><span class="text-xs text-slate-500">20px</span><span class="text-sm">Card headings, at the top of the range.</span><p class="text-lg font-extrabold leading-snug">lg</p><code class="text-xs">text-lg</code><span class="text-xs text-slate-500">18px</span><span class="text-sm">Card headings.</span><p class="text-base font-extrabold leading-snug">base</p><code class="text-xs">text-base</code><span class="text-xs text-slate-500">16px</span><span class="text-sm">Card headings and sub content, at the bottom of the range.</span><p class="text-sm font-semibold leading-snug">sm</p><code class="text-xs">text-sm</code><span class="text-xs text-slate-500">14px</span><span class="text-sm">The default. Body copy, and headings in a sidebar or aside.</span><p class="text-xs font-semibold leading-snug">xs</p><code class="text-xs">text-xs</code><span class="text-xs text-slate-500">12px</span><span class="text-sm">Dense UI, and the small end of aside headings.</span><p class="text-2xs font-semibold leading-snug">2xs</p><code class="text-xs">text-2xs</code><span class="text-xs text-slate-500">10px</span><span class="text-sm">The floor. Small badges, and very dense UI like day labels in a calendar. Rarely reached for, and never a heading.</span><!--]--></div>
 <p>These are recommendations, not restrictions. Nothing in Tailwind is off the table. <code>2xl</code> and <code>4xl</code> are there when a layout needs them. They just don’t have a job of their own in the brand.</p>
 <p><code>2xs</code> is the exception. It isn’t a Tailwind size at all. It’s defined in <code>global.css</code> as a 10px rung below <code>xs</code>, with a 14px line height that matches the shape of the built-in sizes.</p>
 <h3 id="headings-in-markup">Headings in markup</h3>
 <p>Heading levels don’t map to fixed sizes. What a level is worth depends on where it sits. As a starting point:</p>
-<table><thead><tr><th>Element</th><th>Size</th></tr></thead><tbody><tr><td><code>h1</code> on the page background</td><td><code>3xl</code></td></tr><tr><td><code>h1</code> inside a card</td><td><code>xl</code></td></tr><tr><td><code>h2</code></td><td><code>xl</code></td></tr><tr><td><code>h3</code></td><td><code>base</code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h1</code> on the page background</td>
+<td><code>3xl</code></td>
+</tr>
+<tr>
+<td><code>h1</code> inside a card</td>
+<td><code>xl</code></td>
+</tr>
+<tr>
+<td><code>h2</code></td>
+<td><code>xl</code></td>
+</tr>
+<tr>
+<td><code>h3</code></td>
+<td><code>base</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="responsive">Responsive</h3>
 <p>Sizes step down below the <code>xl</code> breakpoint, and only at the top of the scale:</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="html"><code><span class="line"><span style="color:#E1E4E8">&lt;</span><span style="color:#85E89D">h1</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">&quot;text-2xl xl:text-3xl&quot;</span><span style="color:#E1E4E8">&gt;Page heading&lt;/</span><span style="color:#85E89D">h1</span><span style="color:#E1E4E8">&gt;</span></span></code></pre>
@@ -27,13 +52,75 @@
 <div class="rounded-2xl p-4 sm:p-6 bg-white shadow-sm relative not-prose"><!--[--><p class="text-xl font-extrabold leading-snug">Extrabold heading</p><p class="mt-5 text-base font-semibold leading-snug">Semibold, nested under it</p><p class="mt-2 text-sm leading-relaxed"><p>Body copy sits at the normal weight. The jump from semibold to extrabold is doing the work of a size change, which is what lets headings stay close in size without collapsing into each other.</p></p><!--]--></div>
 <h2 id="leading">Leading</h2>
 <p>Leading is set with the relative values, never a fixed pixel height. Four are in use.</p>
-<table><thead><tr><th>Value</th><th>Where</th></tr></thead><tbody><tr><td><code>leading-relaxed</code></td><td>Body copy running to more than one line</td></tr><tr><td><code>leading-snug</code></td><td>Most headings, and the smaller end of the scale</td></tr><tr><td><code>leading-tight</code></td><td>Select inputs, badges, and similar compact controls</td></tr><tr><td><code>leading-none</code></td><td>The largest headings and stat callouts</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leading-relaxed</code></td>
+<td>Body copy running to more than one line</td>
+</tr>
+<tr>
+<td><code>leading-snug</code></td>
+<td>Most headings, and the smaller end of the scale</td>
+</tr>
+<tr>
+<td><code>leading-tight</code></td>
+<td>Select inputs, badges, and similar compact controls</td>
+</tr>
+<tr>
+<td><code>leading-none</code></td>
+<td>The largest headings and stat callouts</td>
+</tr>
+</tbody>
+</table>
 <p>Headings tighten as they grow. A <code>5xl</code> stat wants <code>none</code>, and a <code>sm</code> sidebar heading wants <code>snug</code>.</p>
 <div class="rounded-2xl p-4 sm:p-6 bg-white shadow-sm relative not-prose grid gap-6 sm:grid-cols-2"><!--[--><div><p class="text-2xs font-semibold text-slate-500">leading-relaxed</p><p class="mt-2 text-sm leading-relaxed"><p>Body copy that runs to more than one line gets the loosest of the four, because the eye has to find its way back to the start of each line.</p></p></div><div><p class="text-2xs font-semibold text-slate-500">leading-snug</p><p class="mt-2 text-sm leading-snug"><p>Body copy that runs to more than one line gets the loosest of the four, because the eye has to find its way back to the start of each line.</p></p></div><!--]--></div>
 <h2 id="tracking">Tracking</h2>
 <p>Inter is drawn tight, which is right at text sizes and wrong at both ends of the scale. Small type opens up so it doesn’t clot. Display type closes up so it doesn’t drift apart.</p>
 <p>Tracking is paired to the size tokens in <code>global.css</code>, so it arrives with the size class and there’s nothing to remember. <code>text-3xl</code> is already tracked. Tailwind’s own scale moves in 0.025em steps, which is too coarse across this range, so the values are graded:</p>
-<table><thead><tr><th>Size</th><th>Tracking</th></tr></thead><tbody><tr><td><code>2xs</code></td><td><code>0.015em</code></td></tr><tr><td><code>xs</code></td><td><code>0.01em</code></td></tr><tr><td><code>sm</code> <code>base</code> <code>lg</code></td><td>none</td></tr><tr><td><code>xl</code></td><td><code>-0.005em</code></td></tr><tr><td><code>2xl</code></td><td><code>-0.01em</code></td></tr><tr><td><code>3xl</code></td><td><code>-0.02em</code></td></tr><tr><td><code>4xl</code> <code>5xl</code></td><td><code>-0.03em</code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Tracking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2xs</code></td>
+<td><code>0.015em</code></td>
+</tr>
+<tr>
+<td><code>xs</code></td>
+<td><code>0.01em</code></td>
+</tr>
+<tr>
+<td><code>sm</code> <code>base</code> <code>lg</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>xl</code></td>
+<td><code>-0.005em</code></td>
+</tr>
+<tr>
+<td><code>2xl</code></td>
+<td><code>-0.01em</code></td>
+</tr>
+<tr>
+<td><code>3xl</code></td>
+<td><code>-0.02em</code></td>
+</tr>
+<tr>
+<td><code>4xl</code> <code>5xl</code></td>
+<td><code>-0.03em</code></td>
+</tr>
+</tbody>
+</table>
 <p>Adding a <code>tracking-*</code> utility still overrides the paired value, so <code>text-3xl tracking-normal</code> flattens that one heading.</p>
 <h2 id="numerals">Numerals</h2>
 <p>Numbers are set in <strong>tabular figures</strong>, applied on <code>body</code> so it holds everywhere. Every digit shares one width, so a column of numbers lines up and a live value doesn’t jitter as it changes.</p>

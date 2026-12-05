@@ -44,7 +44,54 @@
 <span class="line"><span style="color:#E1E4E8">&lt;/div&gt;</span></span></code></pre>
 <p>The fade is white, so the wallpaper only works on a white surface, which is a card that is <code>default</code> or <code>layered</code>.</p>
 <h2 id="props">Props</h2>
-<table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Sets</th></tr></thead><tbody><tr><td><code>icon</code></td><td><code>string</code></td><td></td><td>The Font Awesome variant and name. Required.</td></tr><tr><td><code>spaceX</code></td><td><code>number</code></td><td><code>8</code></td><td>Pixels between icons in a row.</td></tr><tr><td><code>spaceY</code></td><td><code>number</code></td><td><code>4</code></td><td>Pixels between rows.</td></tr><tr><td><code>offset</code></td><td><code>number</code></td><td><code>-20</code></td><td>Pixels every second row shifts toward the end edge.</td></tr><tr><td><code>containerless</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Fades by the nearest ancestor container’s width instead.</td></tr><tr><td><code>animate</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Fades each tinted icon in and out on its own timing.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>Sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>icon</code></td>
+<td><code>string</code></td>
+<td></td>
+<td>The Font Awesome variant and name. Required.</td>
+</tr>
+<tr>
+<td><code>spaceX</code></td>
+<td><code>number</code></td>
+<td><code>8</code></td>
+<td>Pixels between icons in a row.</td>
+</tr>
+<tr>
+<td><code>spaceY</code></td>
+<td><code>number</code></td>
+<td><code>4</code></td>
+<td>Pixels between rows.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td><code>number</code></td>
+<td><code>-20</code></td>
+<td>Pixels every second row shifts toward the end edge.</td>
+</tr>
+<tr>
+<td><code>containerless</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Fades by the nearest ancestor container’s width instead.</td>
+</tr>
+<tr>
+<td><code>animate</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Fades each tinted icon in and out on its own timing.</td>
+</tr>
+</tbody>
+</table>
 <p>The wallpaper takes the parent’s corner radius and clips itself to it, so the parent doesn’t need <code>overflow-hidden</code>.</p>
 <h2 id="accessibility">Accessibility</h2>
 <p>The wallpaper is decorative and hidden from assistive technology.</p></div><nav data-toc-box class="hidden lg:block not-prose w-56 shrink-0 pl-12 xl:pl-16 self-start sticky top-16 xl:top-24 text-sm text-slate-700"><div data-toc class="w-64 lg:max-w-[max(11rem,50cqw_-_19rem)] xl:max-w-[max(10rem,50cqw_-_20rem)] max-h-[calc(100dvh-4rem)] xl:max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-y-contain pb-8"><h3 class="font-extrabold text-slate-800">On this page</h3><ul class="mt-3 border-l border-l-slate-400/50"><li><a href="#examples" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500">Examples</a></li><li><a href="#icon" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Icon</a></li><li><a href="#spacing" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Spacing</a></li><li><a href="#animation" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Animation</a></li><li><a href="#fade" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500 pl-7">Fade</a></li><li><a href="#props" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500">Props</a></li><li><a href="#accessibility" data-toc-link class="relative block px-4 py-1 -ml-px border-l border-transparent hover:text-sky-700 transition-colors duration-100 aria-[current=true]:text-sky-700 aria-[current=true]:border-sky-500">Accessibility</a></li></ul></div></nav><script type="module">var e=[...document.querySelectorAll(`[data-toc-link]`)],t=document.querySelector(`[data-scroll-root]`);if(e.length&&t){let n=new Map(e.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),r=[...n.keys()].map(e=>document.getElementById(e)).filter(e=>!!e),i=e=>{for(let[t,r]of n)t===e?r.setAttribute(`aria-current`,`true`):r.removeAttribute(`aria-current`)},a=()=>{let e=t.getBoundingClientRect().top+96,n=r[0];for(let t of r)if(t.getBoundingClientRect().top<=e)n=t;else break;n&&i(n.id)};t.addEventListener(`scroll`,a,{passive:!0}),a()}</script></div></main></div></div><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).only=e,window.dispatchEvent(new Event(`astro:only`))})();</script><astro-island uid="Z1Vqwul" component-url="/vui/_astro/SearchPalette.BAtIZYMo.js" component-export="default" renderer-url="/vui/_astro/client.B805f8dg.js" props="{&quot;indexUrl&quot;:[0,&quot;/vui/search-index.json&quot;]}" ssr client="only" opts="{&quot;name&quot;:&quot;SearchPalette&quot;,&quot;value&quot;:&quot;vue&quot;}"></astro-island></body></html>

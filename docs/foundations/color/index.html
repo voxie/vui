@@ -15,7 +15,42 @@
 <div class="rounded-2xl p-4 sm:p-6 bg-white shadow-sm relative not-prose grid grid-cols-[max-content_max-content_1fr] gap-x-6 gap-y-3 items-center"><!--[--><div class="h-10 w-16 rounded-lg border border-slate-900/10 bg-white"></div><code class="text-xs">white</code><span class="col-span-3 -mt-2 text-sm sm:col-span-1 sm:mt-0">Card <code class="text-xs">default</code>. The workhorse panel.</span><div class="h-10 w-16 rounded-lg border border-slate-900/10 bg-slate-50"></div><code class="text-xs">slate-50</code><span class="col-span-3 -mt-2 text-sm sm:col-span-1 sm:mt-0">Card <code class="text-xs">glass</code>. Lets inputs stand out from the panel.</span><div class="h-10 w-16 rounded-lg border border-slate-900/10 bg-slate-200"></div><code class="text-xs">slate-200</code><span class="col-span-3 -mt-2 text-sm sm:col-span-1 sm:mt-0">The page background, carried on <code class="text-xs">body</code>. Everything else is measured against this.</span><div class="rounded-lg bg-slate-300"><div class="h-10 w-16 rounded-[inherit] border border-slate-900/10 bg-slate-300/30"></div></div><code class="text-xs">slate-300/30</code><span class="col-span-3 -mt-2 text-sm sm:col-span-1 sm:mt-0">Card <code class="text-xs">sunken</code>. Sidebars and collapsible containers.</span><div class="h-10 w-16 rounded-lg border border-slate-900/10 bg-slate-700"></div><code class="text-xs">slate-700</code><span class="col-span-3 -mt-2 text-sm sm:col-span-1 sm:mt-0">Card <code class="text-xs">dark</code>. Only the app navigation bar.</span><!--]--></div>
 <h3 id="neutrals-step-they-dont-jump">Neutrals step, they don’t jump</h3>
 <p>A neutral element sits about one rung away from whatever is behind it. A slate <a href="/vui/docs/components/button/">Button</a> reads what it is sitting on from the <a href="/vui/docs/components/card/">Card</a> or <a href="/vui/docs/components/navbar/">Navbar</a> wrapping it, and takes <code>sitsOn</code> only where nothing above it can answer.</p>
-<table><thead><tr><th>Behind it</th><th>Neutral element</th><th>On hover</th></tr></thead><tbody><tr><td>white</td><td>slate-100</td><td>slate-200</td></tr><tr><td>slate-50</td><td>slate-200</td><td>slate-300</td></tr><tr><td>slate-300/30</td><td>slate-300</td><td>slate-400</td></tr><tr><td>slate-200</td><td>slate-300</td><td>slate-400</td></tr><tr><td>slate-700</td><td>slate-600</td><td>slate-500</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Behind it</th>
+<th>Neutral element</th>
+<th>On hover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>white</td>
+<td>slate-100</td>
+<td>slate-200</td>
+</tr>
+<tr>
+<td>slate-50</td>
+<td>slate-200</td>
+<td>slate-300</td>
+</tr>
+<tr>
+<td>slate-300/30</td>
+<td>slate-300</td>
+<td>slate-400</td>
+</tr>
+<tr>
+<td>slate-200</td>
+<td>slate-300</td>
+<td>slate-400</td>
+</tr>
+<tr>
+<td>slate-700</td>
+<td>slate-600</td>
+<td>slate-500</td>
+</tr>
+</tbody>
+</table>
 <p>Hover moves one more rung in the same direction, further from the background. On the dark surface that means moving lighter, since darker would sink the element into the panel.</p>
 <h2 id="accent-colors">Accent colors</h2>
 <p>An accent shows up at one of two weights. Which one depends on whether you can press it.</p>
@@ -41,7 +76,32 @@
 <p>None of this needs setting by hand. <code>body</code> carries <code>text-slate-700</code>, and prose is pointed at all four, so text inherits the right color on its own. Reach for a utility only to step something back to slate-500. The one surface that flips the rule is the dark card, which sets its own light text.</p>
 <h3 id="labels-on-a-fill">Labels on a fill</h3>
 <p>A label sitting on a fill is black, not slate-800. A fill is a small, saturated shape holding a couple of words, and it wants the maximum the ramp offers.</p>
-<table><thead><tr><th>Behind the label</th><th>Label color</th></tr></thead><tbody><tr><td>any accent at 300</td><td>black</td></tr><tr><td>white, slate-50 to 300</td><td>black</td></tr><tr><td>slate-600, slate-700</td><td>white</td></tr><tr><td>any accent at its 100 tint</td><td>the 900 of the hue</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Behind the label</th>
+<th>Label color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>any accent at 300</td>
+<td>black</td>
+</tr>
+<tr>
+<td>white, slate-50 to 300</td>
+<td>black</td>
+</tr>
+<tr>
+<td>slate-600, slate-700</td>
+<td>white</td>
+</tr>
+<tr>
+<td>any accent at its 100 tint</td>
+<td>the 900 of the hue</td>
+</tr>
+</tbody>
+</table>
 <p>The tint is the one row that isn’t black. Black on a 100 fill reads as body copy with a tinted box around it, so the label takes the 900 of the same hue, which also measures better.</p>
 <p>White on a light fill is never the answer. White on sky-300 lands at 1.62:1.</p>
 <p>There is one exception. An element with no fill of its own sits directly on the panel, so on the dark surface it takes white. Black on slate-700 would be 2.0:1.</p>
@@ -49,10 +109,116 @@
 <p>Every label pairing clears WCAG AAA. The narrowest is white on slate-600 at 7.6:1, against the 7:1 AAA asks of body text.</p>
 <p>The tables carry two columns, because the two models disagree in ways worth seeing. WCAG 2.x is the ratio every audit and checker reports. APCA is the perceptual model behind the WCAG 3 draft. Its Lc is a score, not a ratio, and it has no pass or fail grade. Roughly, Lc 75 suits body text, Lc 60 larger or heavier text, and Lc 45 headlines. Values below the Lc 75 mark are <span class="text-rose-700">in rose</span>.</p>
 <p>Controls, at 300 with a black label:</p>
-<table><thead><tr><th>Fill</th><th>Label</th><th>WCAG 2.x</th><th>APCA</th></tr></thead><tbody><tr><td>sky-300</td><td>black</td><td>13.0:1</td><td>Lc 76</td></tr><tr><td>teal-300</td><td>black</td><td>14.3:1</td><td>Lc 82</td></tr><tr><td>amber-300</td><td>black</td><td>14.5:1</td><td>Lc 83</td></tr><tr><td>rose-300</td><td>black</td><td>10.9:1</td><td><span class="text-rose-700">Lc 67</span></td></tr><tr><td>violet-300</td><td>black</td><td>11.3:1</td><td><span class="text-rose-700">Lc 69</span></td></tr><tr><td>slate-100</td><td>black</td><td>19.2:1</td><td>Lc 100</td></tr><tr><td>slate-300</td><td>black</td><td>14.2:1</td><td>Lc 81</td></tr><tr><td>slate-600</td><td>white</td><td>7.6:1</td><td>Lc 91</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Fill</th>
+<th>Label</th>
+<th>WCAG 2.x</th>
+<th>APCA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sky-300</td>
+<td>black</td>
+<td>13.0:1</td>
+<td>Lc 76</td>
+</tr>
+<tr>
+<td>teal-300</td>
+<td>black</td>
+<td>14.3:1</td>
+<td>Lc 82</td>
+</tr>
+<tr>
+<td>amber-300</td>
+<td>black</td>
+<td>14.5:1</td>
+<td>Lc 83</td>
+</tr>
+<tr>
+<td>rose-300</td>
+<td>black</td>
+<td>10.9:1</td>
+<td><span class="text-rose-700">Lc 67</span></td>
+</tr>
+<tr>
+<td>violet-300</td>
+<td>black</td>
+<td>11.3:1</td>
+<td><span class="text-rose-700">Lc 69</span></td>
+</tr>
+<tr>
+<td>slate-100</td>
+<td>black</td>
+<td>19.2:1</td>
+<td>Lc 100</td>
+</tr>
+<tr>
+<td>slate-300</td>
+<td>black</td>
+<td>14.2:1</td>
+<td>Lc 81</td>
+</tr>
+<tr>
+<td>slate-600</td>
+<td>white</td>
+<td>7.6:1</td>
+<td>Lc 91</td>
+</tr>
+</tbody>
+</table>
 <p>The two in rose are a known gap, kept for now so the documentation matches what the product ships. They pass every WCAG check, and a contrast tool will call them AAA. WCAG 2.x is generous to dark text on saturated light fills, though. APCA prices rose and violet below what it wants for text at button size. Buttons run 12–14px, which is where that shortfall counts most.</p>
 <p>Labels, on the tint:</p>
-<table><thead><tr><th>Fill</th><th>Label</th><th>WCAG 2.x</th><th>APCA</th></tr></thead><tbody><tr><td>sky-100</td><td>sky-900</td><td>8.9:1</td><td>Lc 85</td></tr><tr><td>teal-100</td><td>teal-900</td><td>8.4:1</td><td>Lc 83</td></tr><tr><td>amber-100</td><td>amber-900</td><td>8.2:1</td><td>Lc 83</td></tr><tr><td>rose-100</td><td>rose-900</td><td>8.0:1</td><td>Lc 78</td></tr><tr><td>violet-100</td><td>violet-900</td><td>9.3:1</td><td>Lc 83</td></tr><tr><td>slate-100</td><td>slate-900</td><td>16.3:1</td><td>Lc 98</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Fill</th>
+<th>Label</th>
+<th>WCAG 2.x</th>
+<th>APCA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sky-100</td>
+<td>sky-900</td>
+<td>8.9:1</td>
+<td>Lc 85</td>
+</tr>
+<tr>
+<td>teal-100</td>
+<td>teal-900</td>
+<td>8.4:1</td>
+<td>Lc 83</td>
+</tr>
+<tr>
+<td>amber-100</td>
+<td>amber-900</td>
+<td>8.2:1</td>
+<td>Lc 83</td>
+</tr>
+<tr>
+<td>rose-100</td>
+<td>rose-900</td>
+<td>8.0:1</td>
+<td>Lc 78</td>
+</tr>
+<tr>
+<td>violet-100</td>
+<td>violet-900</td>
+<td>9.3:1</td>
+<td>Lc 83</td>
+</tr>
+<tr>
+<td>slate-100</td>
+<td>slate-900</td>
+<td>16.3:1</td>
+<td>Lc 98</td>
+</tr>
+</tbody>
+</table>
 <p>Nothing here falls short. Lightening the fill is what closes the gap, and it’s the label family’s answer, not a control’s. A 100 fill sits lighter than the page background (rose-100 on slate-200 is 1.02:1), so a control on it couldn’t be found before it was read. Controls stay at 300 until there’s something better.</p>
 <p>The soft step between a neutral and its background lands between 1.1:1 and 1.4:1. A slate-100 button on a white card is 1.10:1. That’s deliberate, and it’s what makes the interface feel calm. It’s also below the 3:1 that WCAG asks for the boundary of a control, so the fill alone can’t be what tells someone a control is there:</p>
 <ul>
@@ -81,7 +247,27 @@
 <p>A set names hues only. The step stays the chart’s call, since a 4px circle on a map and a 40px band on a bar chart want different weights.</p>
 <h3 id="closed-sets-and-catch-all-sets">Closed sets and catch-all sets</h3>
 <p>The kind decides when a set can claim a chart.</p>
-<table><thead><tr><th>Kind</th><th>Claims a chart when</th><th>Use it when</th></tr></thead><tbody><tr><td>Closed</td><td>every key is recognized, and no two hit the same member</td><td>the set enumerates a column</td></tr><tr><td>Catch-all</td><td>one key is recognized, and the rest go to the sink</td><td>the set reads the data</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Claims a chart when</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closed</td>
+<td>every key is recognized, and no two hit the same member</td>
+<td>the set enumerates a column</td>
+</tr>
+<tr>
+<td>Catch-all</td>
+<td>one key is recognized, and the rest go to the sink</td>
+<td>the set reads the data</td>
+</tr>
+</tbody>
+</table>
 <p>A closed set’s members are the only values its column holds, so an unrecognized key means a different column and the set stands down. Two names on one member fail it too, since that draws two slices in one hue.</p>
 <p>A catch-all set’s sink is not a value in the data. A flow diagram might have seven keys of which two are the set’s, and folding the rest into one hue is the answer.</p>
 <h3 id="the-sets">The sets</h3>

@@ -122,7 +122,72 @@
 <p>Menus don’t open on hover. A pointer crossing the bar would open them by accident, and a touchscreen has no hover at all.</p>
 <h2 id="contrast">Contrast</h2>
 <p>The bar’s own pairings are the strongest in the system. White on slate-700 is 10.4:1, and the glass bar’s black on slate-50 is 20.1:1. Menus are darker still, since a panel is white and its rows are slate-900. <a href="/vui/docs/foundations/color/#contrast">Color</a> explains the two columns.</p>
-<table><thead><tr><th>Element</th><th>On</th><th>WCAG 2.x</th><th>APCA</th></tr></thead><tbody><tr><td>white label</td><td>slate-700</td><td>10.4:1</td><td>Lc 98</td></tr><tr><td>black label</td><td>slate-50</td><td>20.1:1</td><td>Lc 106</td></tr><tr><td>slate-900 menu row</td><td>white</td><td>17.8:1</td><td>Lc 105</td></tr><tr><td>slate-900 menu row hover</td><td>sky-100</td><td>16.0:1</td><td>Lc 97</td></tr><tr><td>sky-500 marker</td><td>slate-700</td><td>3.9:1</td><td>Lc 41</td></tr><tr><td>slate-400 icon</td><td>slate-700</td><td>3.9:1</td><td>Lc 41</td></tr><tr><td>slate-500 open marker</td><td>slate-700</td><td>2.2:1</td><td>Lc 19</td></tr><tr><td>slate-300 open marker</td><td>slate-50</td><td>1.4:1</td><td>Lc 20</td></tr><tr><td>sky-500 item bar</td><td>white</td><td>2.6:1</td><td>Lc 51</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>On</th>
+<th>WCAG 2.x</th>
+<th>APCA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>white label</td>
+<td>slate-700</td>
+<td>10.4:1</td>
+<td>Lc 98</td>
+</tr>
+<tr>
+<td>black label</td>
+<td>slate-50</td>
+<td>20.1:1</td>
+<td>Lc 106</td>
+</tr>
+<tr>
+<td>slate-900 menu row</td>
+<td>white</td>
+<td>17.8:1</td>
+<td>Lc 105</td>
+</tr>
+<tr>
+<td>slate-900 menu row hover</td>
+<td>sky-100</td>
+<td>16.0:1</td>
+<td>Lc 97</td>
+</tr>
+<tr>
+<td>sky-500 marker</td>
+<td>slate-700</td>
+<td>3.9:1</td>
+<td>Lc 41</td>
+</tr>
+<tr>
+<td>slate-400 icon</td>
+<td>slate-700</td>
+<td>3.9:1</td>
+<td>Lc 41</td>
+</tr>
+<tr>
+<td>slate-500 open marker</td>
+<td>slate-700</td>
+<td>2.2:1</td>
+<td>Lc 19</td>
+</tr>
+<tr>
+<td>slate-300 open marker</td>
+<td>slate-50</td>
+<td>1.4:1</td>
+<td>Lc 20</td>
+</tr>
+<tr>
+<td>sky-500 item bar</td>
+<td>white</td>
+<td>2.6:1</td>
+<td>Lc 51</td>
+</tr>
+</tbody>
+</table>
 <p>The labels are the part that has to be read, and they have room to spare. Everything below them is a marker or an icon, and those are priced differently. WCAG asks 3:1 of a non-text element that carries meaning, not the 4.5:1 it asks of text.</p>
 <p>The section marker clears that at 3.9:1, and the icons at 3.9:1. Icons drop to 2.5:1 on the glass bar, but they’re never the only thing saying what a section is. An action with an icon and no label is a guess. The two open markers are far under, at 2.2:1 and 1.4:1, and that’s fine for a bar that only exists while the menu it belongs to is on screen saying the same thing.</p>
 <p>The item bar is the one that can’t carry its own weight. At 2.6:1 against the panel it’s just under the 3:1 a state indicator wants, so it isn’t asked to work alone. The current row’s label is also semibold, which survives at any contrast, and <code>aria-current</code> carries the same thing to a screen reader.</p>
