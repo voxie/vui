@@ -81,6 +81,26 @@ The field shows the chosen option's label. Text that names no option doesn't sta
 
 `name` lands on a hidden input, which holds the value and submits it with the form. Anything else you pass, such as `placeholder` or `aria-label`, lands on the field. An `id` of your own lands there too, and the label points at it.
 
+### Clearing
+
+A field that holds a choice, or any text, shows a clear button ahead of the chevron. A press on it empties the field and clears the value at once, and puts focus in the field. A disabled combobox doesn't show it.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md">
+    <Combobox
+      client:load
+      label="Time zone"
+      modelValue="america/denver"
+      options={[
+        { value: 'america/new_york', label: 'Eastern Time' },
+        { value: 'america/chicago', label: 'Central Time' },
+        { value: 'america/denver', label: 'Mountain Time' },
+        { value: 'america/los_angeles', label: 'Pacific Time' },
+      ]}
+    />
+  </div>
+</Card>
+
 ### Placeholder
 
 `placeholder` shows while nothing is chosen, under the same [rule for placeholders](/docs/patterns/forms#placeholders) as any other field.
@@ -180,7 +200,9 @@ A press on the field opens the list. The chevron opens it too, and a second pres
 
 Typing opens the list and narrows it. The first option that matches becomes the active one, so <kbd>Enter</kbd> takes it without an arrow key.
 
-Every part of it works from the keyboard, and focus stays in the field the whole time.
+A press on the clear button leaves the list as it was, open or shut. An open list goes back to showing every option.
+
+Every part of it works from the keyboard, and focus stays in the field the whole time. The clear button and the chevron are out of the tab order, since the keys already do both jobs. Emptying the field and pressing <kbd>Enter</kbd>, or leaving it, clears the value.
 
 | Key | List shut | List open |
 | --- | --- | --- |
@@ -202,4 +224,4 @@ The list opens on a touch device too. A select hands over to the platform's pick
 
 ## Contrast
 
-The field's values are an [Input](/docs/components/input#contrast)'s and the list's are a [Select](/docs/components/select#contrast)'s. The **No matches** line is the one color a combobox adds. It runs slate-500 on white, at 4.8:1.
+The field's values are an [Input](/docs/components/input#contrast)'s and the list's are a [Select](/docs/components/select#contrast)'s. A combobox adds the **No matches** line and the clear button. Both run slate-500 on white, at 4.8:1. Under the pointer the clear button runs slate-700 on slate-100, at 9.4:1. In error it's rose-600 like the chevron, at 4.5:1 on white and 4.1:1 on its rose-50 hover fill, which clears the 3:1 WCAG asks of an icon.

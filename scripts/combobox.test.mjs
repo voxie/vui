@@ -159,6 +159,31 @@ try {
 	await chevron.click();
 	await waitClosed();
 
+	const clear = zone.locator('..').getByRole('button', { name: 'Clear', exact: true });
+	const endPadding = () => zone.evaluate(element => getComputedStyle(element).paddingInlineEnd);
+	assert.equal(await clear.count(), 0, 'With nothing to clear the clear button is hidden');
+	const emptyPadding = await endPadding();
+	await zone.fill('pac');
+	await page.keyboard.press('Enter');
+	await waitClosed();
+	assert.equal(await submitted(), 'america/los_angeles');
+	assert.equal(await endPadding(), emptyPadding, 'The clear button showing leaves the padding alone');
+	await leave();
+	await clear.click();
+	assert.equal(await zone.inputValue(), '', 'The clear button empties the field');
+	assert.equal(await submitted(), '', 'and clears the value');
+	assert.equal(await focused(zone), true, 'and puts focus in the field');
+	assert.equal(await list.count(), 0, 'and leaves the list shut');
+	assert.equal(await clear.count(), 0);
+	await zone.fill('zzz');
+	await list.getByText('No matches').waitFor({ state: 'visible' });
+	await clear.click();
+	assert.equal(await zone.inputValue(), '', 'The clear button empties typed text too');
+	assert.deepEqual(await labels(), ['Eastern Time', 'Central Time', 'Mountain Time', 'Pacific Time'], 'and an open list goes back to every option');
+	assert.equal(await zone.getAttribute('aria-activedescendant'), null);
+	await page.keyboard.press('Escape');
+	await waitClosed();
+
 	const campaign = page.getByRole('combobox', { name: 'Campaign' });
 	await bring(campaign);
 	await campaign.fill('sale');
@@ -189,7 +214,7 @@ try {
 	assert.equal(await page.getByRole('combobox', { name: 'Sending number' }).last().isDisabled(), true);
 
 	assert.deepEqual(errors, []);
-	console.log('Combobox checks passed: select styling, placement, pointer, keyboard, filtering, groups, disabled, leaving the field, placeholder, and form value.');
+	console.log('Combobox checks passed: select styling, placement, pointer, keyboard, filtering, clearing, groups, disabled, leaving the field, placeholder, and form value.');
 } finally {
 	await browser.close();
 }

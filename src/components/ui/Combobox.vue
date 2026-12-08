@@ -164,6 +164,17 @@ const toggle = () => {
 	else show();
 };
 
+// A value that names no option leaves the field empty and is still there to clear.
+const clearable = computed(() => !props.disabled && (text.value !== '' || model.value != null));
+
+// Empties the text and the value at once, and leaves the list as it was.
+const clear = () => {
+	commit(undefined);
+	active.value = -1;
+	keyed.value = false;
+	field.value?.focus();
+};
+
 // A press that brings focus selects the text, so typing replaces the choice
 // the way it does after Tab. Mousedown, since a press on the label only clicks.
 let arriving = false;
@@ -232,6 +243,18 @@ const status = computed(() => {
 const chevron = computed(
 	() => ({ xs: 'text-2xs', sm: 'text-2xs', md: '-me-0.5 text-xs', lg: '-me-1 text-xs', xl: '-me-2 text-sm' })[props.size],
 );
+
+// Input's reveal button, scaled down where the field is shorter than it.
+const clearSize = computed(
+	() =>
+		({
+			xs: 'size-4 rounded text-2xs',
+			sm: 'size-5 rounded text-2xs',
+			md: 'size-6 rounded-md text-xs',
+			lg: 'size-6 rounded-md text-xs',
+			xl: 'size-7 rounded-md text-sm',
+		})[props.size],
+);
 </script>
 
 <template>
@@ -262,9 +285,29 @@ const chevron = computed(
 			@keydown="onKeydown"
 			@blur="settle"
 		>
-			<!-- Out of the tab order, since the arrow keys already open the list. The
-			     mousedown is stopped so a press leaves focus in the field. -->
+			<!-- Both are out of the tab order, since the keys already clear the field
+			     and open the list. The mousedown is stopped so a press leaves focus
+			     in the field. -->
 			<template #right>
+				<!-- Held in the layout while there's nothing to clear, so the field's
+				     padding doesn't jump when it appears. -->
+				<button
+					type="button"
+					tabindex="-1"
+					aria-label="Clear"
+					class="relative grid cursor-pointer place-items-center bg-transparent p-0 transition-colors before:absolute before:-inset-y-2 before:-start-1 before:-end-0.5"
+					:class="[
+						clearSize,
+						clearable ? '' : 'invisible',
+						props.error ? 'text-rose-600 hover:bg-rose-50' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700',
+					]"
+					@mousedown.prevent
+					@click="clear"
+				>
+					<Icon name="fa-solid fa-xmark" />
+				</button>
+
+				<!-- The hit area stops halfway to the clear button, which takes the rest. -->
 				<button
 					type="button"
 					tabindex="-1"
@@ -272,7 +315,7 @@ const chevron = computed(
 					:aria-expanded="open"
 					:aria-controls="open ? listId : undefined"
 					:disabled="props.disabled"
-					class="relative grid cursor-pointer place-items-center bg-transparent p-0 before:absolute before:-inset-2 disabled:cursor-not-allowed"
+					class="relative grid cursor-pointer place-items-center bg-transparent p-0 before:absolute before:-inset-y-2 before:-start-0.5 before:-end-2 disabled:cursor-not-allowed"
 					:class="[chevron, props.error ? 'text-rose-600' : 'text-slate-500']"
 					@mousedown.prevent
 					@click="toggle"
