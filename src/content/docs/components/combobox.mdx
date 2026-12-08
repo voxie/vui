@@ -1,0 +1,227 @@
+---
+title: Combobox
+order: 28
+---
+
+import Combobox from '@ui/Combobox.vue';
+import Card from '@ui/Card.vue';
+
+A combobox is a field that picks one value from a list, and narrows the list as you type. The field is an [Input](/docs/components/input) and the list it opens is a [Select](/docs/components/select)'s. Both are drawn by the component they come from, so a change to either one shows up here with nothing to keep in step.
+
+Options come from the `options` prop, in the shape a select takes. The value is the chosen option's `value`. What's typed in the field is never the value.
+
+A combobox fills the width it's given, as an input does. Constrain it from the outside, with the column it sits in.
+
+How a field goes together with its label, its description, and its messages is on the [Forms](/docs/patterns/forms) page.
+
+## Examples
+
+### Label and description
+
+`label` and `description` are handed to the input underneath, and render the way [Input](/docs/components/input#label-and-description) renders them.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md">
+    <Combobox
+      client:load
+      name="time_zone"
+      label="Time zone"
+      description="Scheduled messages go out in this zone."
+      options={[
+        { value: 'america/new_york', label: 'Eastern Time' },
+        { value: 'america/chicago', label: 'Central Time' },
+        { value: 'america/denver', label: 'Mountain Time' },
+        { value: 'america/los_angeles', label: 'Pacific Time' },
+      ]}
+    />
+  </div>
+</Card>
+
+### Options
+
+The `options` prop takes what a [Select](/docs/components/select#options) takes. That is an array of `{ value, label }`, where an option can carry `disabled`, and an entry with a `label` and `options` of its own is a group.
+
+Typing narrows the list to the options whose label contains the text, in upper or lower case. A group with nothing left in it drops out along with its label. When no option matches, the list says **No matches**.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md">
+    <Combobox
+      client:load
+      label="Campaign"
+      options={[
+        {
+          label: 'Running',
+          options: [
+            { value: 'spring-promo', label: 'Spring promo' },
+            { value: 'welcome', label: 'Welcome series' },
+            { value: 'winback', label: 'Win-back offer', disabled: true },
+          ],
+        },
+        {
+          label: 'Finished',
+          options: [
+            { value: 'black-friday', label: 'Black Friday' },
+            { value: 'summer-sale', label: 'Summer sale' },
+          ],
+        },
+      ]}
+    />
+  </div>
+</Card>
+
+### Value
+
+The value is bound with `v-model`, and is the chosen option's `value`. A combobox with no value is empty. It doesn't rest on its first option the way a select does.
+
+```html
+<Combobox v-model="timeZone" :options="timeZones" name="time_zone" label="Time zone" />
+```
+
+The field shows the chosen option's label. Text that names no option doesn't stand. On leaving the field, a label typed out in full chooses that option, an emptied field clears the value, and anything else goes back to the chosen label.
+
+`name` lands on a hidden input, which holds the value and submits it with the form. Anything else you pass, such as `placeholder` or `aria-label`, lands on the field. An `id` of your own lands there too, and the label points at it.
+
+### Clearing
+
+A field that holds a choice, or any text, shows a clear button ahead of the chevron. A press on it empties the field and clears the value at once, and puts focus in the field. A disabled combobox doesn't show it.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md">
+    <Combobox
+      client:load
+      label="Time zone"
+      modelValue="america/denver"
+      options={[
+        { value: 'america/new_york', label: 'Eastern Time' },
+        { value: 'america/chicago', label: 'Central Time' },
+        { value: 'america/denver', label: 'Mountain Time' },
+        { value: 'america/los_angeles', label: 'Pacific Time' },
+      ]}
+    />
+  </div>
+</Card>
+
+### Placeholder
+
+`placeholder` shows while nothing is chosen, under the same [rule for placeholders](/docs/patterns/forms#placeholders) as any other field.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md">
+    <Combobox
+      client:load
+      aria-label="Segment"
+      placeholder="Find a segment"
+      options={[
+        { value: 'vip', label: 'VIP customers' },
+        { value: 'lapsed', label: 'Lapsed 90 days' },
+        { value: 'new', label: 'New this month' },
+      ]}
+    />
+  </div>
+</Card>
+
+### Required
+
+`required` marks the field the way [Input](/docs/components/input#required) does, with `required="label"` on the first required field in a form and `required` on the rest. The browser holds back a form while the field is empty.
+
+<Card surface="glass">
+  <div class="not-prose grid max-w-md gap-4">
+    <Combobox client:load label="Country" required="label" options={[{ value: 'us', label: 'United States' }, { value: 'ca', label: 'Canada' }]} />
+    <Combobox client:load label="Time zone" required options={[{ value: 'america/new_york', label: 'Eastern Time' }, { value: 'america/chicago', label: 'Central Time' }]} />
+  </div>
+</Card>
+
+### Surface
+
+A combobox draws its edge by the [Input](/docs/components/input#surface) rule. It asks the [Card](/docs/components/card) or [Navbar](/docs/components/navbar) it's inside, and takes `sitsOn` on the page background. The list is the same on every surface.
+
+### Size
+
+The `size` prop takes an input's sizes, which are `xs`, `sm`, `md` (the default), `lg`, and `xl`. The chevron is a select's at each size, and sits where a select's does. The list takes the field's corners, and its rows are the same at every size.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md space-y-3">
+    <Combobox client:load size="xs" aria-label="xs" placeholder="xs" options={[{ value: 'xs', label: 'xs' }]} />
+    <Combobox client:load size="sm" aria-label="sm" placeholder="sm" options={[{ value: 'sm', label: 'sm' }]} />
+    <Combobox client:load size="md" aria-label="md" placeholder="md" options={[{ value: 'md', label: 'md' }]} />
+    <Combobox client:load size="lg" aria-label="lg" placeholder="lg" options={[{ value: 'lg', label: 'lg' }]} />
+    <Combobox client:load size="xl" aria-label="xl" placeholder="xl" options={[{ value: 'xl', label: 'xl' }]} />
+  </div>
+</Card>
+
+### Error and hint
+
+`error` takes one message or an array of them, and `hint` is the line that's there before anything goes wrong. Both are an [Input](/docs/components/input#error)'s. An error also turns the chevron rose, as it does on a select.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md space-y-3">
+    <Combobox
+      client:load
+      label="Time zone"
+      error="Pick a time zone before saving"
+      options={[
+        { value: 'america/new_york', label: 'Eastern Time' },
+        { value: 'america/chicago', label: 'Central Time' },
+      ]}
+    />
+    <Combobox
+      client:load
+      label="Sending number"
+      hint="Only numbers assigned to this group are listed."
+      options={[
+        { value: '1', label: '(555) 019-2841' },
+        { value: '2', label: '(555) 019-7730' },
+      ]}
+    />
+  </div>
+</Card>
+
+### Disabled
+
+`disabled` swaps the white fill for slate-100 with slate-500 text, and stops the field from opening its list.
+
+<Card surface="glass">
+  <div class="not-prose max-w-md">
+    <Combobox
+      client:load
+      disabled
+      label="Sending number"
+      hint="Managed by your admin."
+      options={[{ value: '1', label: '(555) 019-2841' }]}
+    />
+  </div>
+</Card>
+
+## Interaction
+
+The field focuses and hovers the way an [Input](/docs/components/input#interaction) does. The list is placed and drawn the way a [Select](/docs/components/select#interaction)'s is. It sits `8px` under the field, flips above when there's more room there, and marks the chosen option with a check. What follows is what a combobox adds.
+
+A press on the field opens the list. The chevron opens it too, and a second press on the chevron closes it. A press that brings focus to the field selects its text, so typing replaces the choice the way it does after <kbd>Tab</kbd>. A press on the label focuses the field and leaves the list shut.
+
+Typing opens the list and narrows it. The first option that matches becomes the active one, so <kbd>Enter</kbd> takes it without an arrow key.
+
+A press on the clear button leaves the list as it was, open or shut. An open list goes back to showing every option.
+
+Every part of it works from the keyboard, and focus stays in the field the whole time. The clear button and the chevron are out of the tab order, since the keys already do both jobs. Emptying the field and pressing <kbd>Enter</kbd>, or leaving it, clears the value.
+
+| Key | List shut | List open |
+| --- | --- | --- |
+| <kbd>↓</kbd> | Opens on the chosen option, or the first | Moves to the next option |
+| <kbd>↑</kbd> | Opens on the chosen option, or the last | Moves to the option before |
+| <kbd>Alt</kbd> <kbd>↓</kbd> | Opens and moves nothing | |
+| <kbd>Alt</kbd> <kbd>↑</kbd> | | Closes and chooses nothing |
+| <kbd>Enter</kbd> | Left to the form | Chooses the active option |
+| <kbd>Tab</kbd> | Moves to the next field | Chooses the active option on its way out |
+| <kbd>Esc</kbd> | | Closes, and puts the chosen label back |
+
+The arrow keys pass over a disabled option and stop at either end. <kbd>←</kbd>, <kbd>→</kbd>, <kbd>Home</kbd>, and <kbd>End</kbd> move the caret through the text, as they do in any field.
+
+Opened by a press with nothing chosen, the list has no active option until an arrow key or a letter gives it one. <kbd>Tab</kbd> after a click then moves on without choosing anything.
+
+The active option is filled slate-50, and takes a blue ring inside the row when a key put it there. A screen reader is pointed at it with `aria-activedescendant`, and hears how many options are left as the list narrows.
+
+The list opens on a touch device too. A select hands over to the platform's picker there, and a combobox has no picker to hand over to.
+
+## Contrast
+
+The field's values are an [Input](/docs/components/input#contrast)'s and the list's are a [Select](/docs/components/select#contrast)'s. A combobox adds the **No matches** line and the clear button. Both run slate-500 on white, at 4.8:1. Under the pointer the clear button runs slate-700 on slate-100, at 9.4:1. In error it's rose-600 like the chevron, at 4.5:1 on white and 4.1:1 on its rose-50 hover fill, which clears the 3:1 WCAG asks of an icon.

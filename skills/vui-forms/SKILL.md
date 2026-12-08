@@ -27,7 +27,7 @@ Top to bottom, a field is up to five parts:
 ## Steps
 
 - A long form splits into steps, one glass card each. A step opens with its title (`text-xl font-extrabold text-slate-700`, at whatever heading level fits where it sits in the page), then one `text-sm text-slate-700` line saying what the step is for, then the fields.
-- **Required.** Mark every required field and leave optional fields unmarked. There is no Optional badge. `Input` and `Select` render the mark from their `required` prop: a rose `2xs` Badge to the right of the label with an `fa-asterisk` icon. The first required field in a form takes `required="label"`, which spells out **Required**. Every required field after it takes `required`, which shows the asterisk alone with a tooltip saying Required.
+- **Required.** Mark every required field and leave optional fields unmarked. There is no Optional badge. `Input`, `Select`, and `Combobox` render the mark from their `required` prop: a rose `2xs` Badge to the right of the label with an `fa-asterisk` icon. The first required field in a form takes `required="label"`, which spells out **Required**. Every required field after it takes `required`, which shows the asterisk alone with a tooltip saying Required.
 - **File uploads.** Use `FileDrop` for a step that takes a file. It accepts a dragged file or a click to browse, and checks `accept` on drop too. Put an amber Alert under it stating the type and size, shown only while no file is chosen. Validation belongs to the caller, passed back through `validating`, `error`, and the default slot.
 
 ## Actions
