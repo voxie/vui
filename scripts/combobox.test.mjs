@@ -52,6 +52,8 @@ try {
 	assert.equal(await focused(zone), true, 'A press on the label focuses the field');
 	assert.equal(await list.count(), 0, 'and leaves the list shut');
 
+	// Centred, so there's room under the field and the list doesn't flip above it.
+	await bring(zone);
 	await zone.click();
 	await list.waitFor({ state: 'visible' });
 	assert.equal(await zone.getAttribute('aria-expanded'), 'true');

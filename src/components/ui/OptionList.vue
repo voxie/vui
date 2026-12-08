@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The list a Select and a Combobox open. Both draw it from here, so the panel
 // and its rows can't drift apart. Not used on its own.
-import { onBeforeUnmount, ref, watch, type CSSProperties } from 'vue';
+import { computed, onBeforeUnmount, ref, watch, type CSSProperties } from 'vue';
 import { autoUpdate, computePosition, flip, offset, shift, size as fit } from '@floating-ui/dom';
 import Icon from './Icon.vue';
 import type { OptionRows } from './optionList.ts';
@@ -41,6 +41,11 @@ const MARGIN = 16;
 const position = ref<CSSProperties>({ visibility: 'hidden' });
 const radius = ref<string>();
 let stopPlacing: (() => void) | undefined;
+
+// The rows that sit in the list's corners, which round to match so the ring
+// follows the curve. A group label on top keeps the first row out of them.
+const top = computed(() => (props.groups[0]?.label === undefined ? props.groups[0]?.rows[0]?.index : undefined));
+const bottom = computed(() => props.groups.at(-1)?.rows.at(-1)?.index);
 
 const reveal = () => document.getElementById(`${props.id}-${props.active}`)?.scrollIntoView({ block: 'nearest' });
 
@@ -100,8 +105,8 @@ onBeforeUnmount(() => stopPlacing?.());
 			role="listbox"
 			:aria-labelledby="props.labelledby"
 			:aria-label="props.labelledby ? undefined : props.label"
-			class="fixed z-50 m-0 list-none divide-y divide-solid divide-slate-200 overflow-x-hidden overflow-y-auto border border-solid border-slate-200 bg-white p-0 font-sans shadow-xl"
-			:style="[position, { borderRadius: radius }]"
+			class="fixed z-50 m-0 list-none scroll-py-(--corner) divide-y divide-solid divide-slate-200 overflow-x-hidden overflow-y-auto border border-solid border-slate-200 bg-white p-0 font-sans shadow-xl"
+			:style="[position, { borderRadius: radius, '--corner': `calc(${radius} - 1px)` }]"
 			@mousedown.prevent
 		>
 			<li
@@ -115,7 +120,8 @@ onBeforeUnmount(() => stopPlacing?.());
 				</div>
 				<ul role="none" class="m-0 list-none divide-y divide-solid divide-slate-200 p-0">
 					<!-- The ring is inset, since the list clips its overflow and would
-					     cut off one drawn outside the row. -->
+					     cut off one drawn outside the row. A row scrolled to stops short
+					     of the corners, by the list's scroll padding. -->
 					<li
 						v-for="{ option, index } in group.rows"
 						:id="`${props.id}-${index}`"
@@ -129,6 +135,8 @@ onBeforeUnmount(() => stopPlacing?.());
 							index === props.active ? 'bg-slate-50' : 'bg-white',
 							{
 								'outline-2 -outline-offset-2': props.keyed && index === props.active,
+								'rounded-t-(--corner)': index === top,
+								'rounded-b-(--corner)': index === bottom,
 								'pointer-events-none opacity-50': option.disabled,
 							},
 						]"
