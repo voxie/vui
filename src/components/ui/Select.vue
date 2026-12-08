@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useAttrs, useId, watch, watchPostEffect, type CSSProperties } from 'vue';
-import { autoUpdate, computePosition, flip, offset, shift, size as fit } from '@floating-ui/dom';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useAttrs, useId, watchPostEffect } from 'vue';
 import Badge from './Badge.vue';
 import Icon from './Icon.vue';
+import OptionList from './OptionList.vue';
+import { groupOptions, type Option, type OptionGroup } from './optionList.ts';
 import { useControlBoundary, type Surface } from './surface.ts';
 
 type SelectSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-type SelectOption = { value: string | number; label: string; disabled?: boolean };
-// Options under a heading, the way an `<optgroup>` holds them.
-type SelectGroup = { label: string; options: SelectOption[] };
 
 // Attrs like `id` and `aria-label` belong on the control, not on the wrapper
 // that stacks the label and the messages around it.
@@ -16,7 +14,7 @@ defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
 	defineProps<{
-		options?: (SelectOption | SelectGroup)[];
+		options?: (Option | OptionGroup)[];
 		size?: SelectSize;
 		// What the select is for. Leave it off only where a label can't fit, and
 		// see the forms pattern for what counts.
@@ -104,23 +102,7 @@ const describedBy = computed(() => {
 	return ids.length ? ids.join(' ') : undefined;
 });
 
-// One shape for the list to render. Loose options gather into a group with no
-// label, and every option carries its place in the flat list.
-const groups = computed(() => {
-	const groups: { label?: string; rows: { option: SelectOption; index: number }[] }[] = [];
-	let index = 0;
-	for (const entry of props.options) {
-		const last = groups.at(-1);
-		if ('options' in entry) {
-			groups.push({ label: entry.label, rows: entry.options.map((option) => ({ option, index: index++ })) });
-		} else if (last && last.label === undefined) {
-			last.rows.push({ option: entry, index: index++ });
-		} else {
-			groups.push({ rows: [{ option: entry, index: index++ }] });
-		}
-	}
-	return groups;
-});
+const groups = computed(() => groupOptions(props.options));
 
 const flat = computed(() => groups.value.flatMap((group) => group.rows.map((row) => row.option)));
 
@@ -147,7 +129,6 @@ const longest = computed(() =>
 
 const control = ref<HTMLButtonElement | null>(null);
 const native = ref<HTMLSelectElement | null>(null);
-const list = ref<HTMLElement | null>(null);
 
 const open = ref(false);
 // The row the keys act on. Focus stays on the control the whole time, and
@@ -246,58 +227,6 @@ const onKeydown = (event: KeyboardEvent) => {
 	event.preventDefault();
 };
 
-// 8px between the control and the list, and 16px kept clear of the window
-// edge, the same as Menu.
-const GAP = 8;
-const MARGIN = 16;
-
-const position = ref<CSSProperties>({ visibility: 'hidden' });
-let stopPlacing: (() => void) | undefined;
-
-const reveal = () => document.getElementById(`${listId}-${active.value}`)?.scrollIntoView({ block: 'nearest' });
-
-const place = async () => {
-	if (!control.value || !list.value) return;
-	const { x, y } = await computePosition(control.value, list.value, {
-		strategy: 'fixed',
-		placement: 'bottom-start',
-		middleware: [
-			offset(GAP),
-			flip({ padding: MARGIN }),
-			shift({ padding: MARGIN }),
-			fit({
-				padding: MARGIN,
-				apply({ availableWidth, availableHeight, rects, elements }) {
-					Object.assign(elements.floating.style, {
-						minWidth: `${rects.reference.width}px`,
-						maxWidth: `${availableWidth}px`,
-						maxHeight: `${availableHeight}px`,
-					});
-				},
-			}),
-		],
-	});
-	if (!open.value) return;
-	// Once the height is capped, the chosen option may be below the fold.
-	if (position.value.visibility) reveal();
-	position.value = { left: `${x}px`, top: `${y}px` };
-};
-
-// Post flush, so the list is in the DOM and has a size to measure.
-watch(
-	open,
-	(isOpen) => {
-		stopPlacing?.();
-		stopPlacing = undefined;
-		if (!isOpen || !control.value || !list.value) return;
-		position.value = { visibility: 'hidden' };
-		stopPlacing = autoUpdate(control.value, list.value, place);
-	},
-	{ flush: 'post' },
-);
-
-watch(active, reveal, { flush: 'post' });
-
 onMounted(() => {
 	coarse = matchMedia('(pointer: coarse)');
 	readPointer();
@@ -305,13 +234,12 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-	stopPlacing?.();
 	clearTimeout(searchTimer);
 	coarse?.removeEventListener('change', readPointer);
 });
 
 // End padding clears the chevron, so it runs ahead of the start padding at
-// every size. The radius is its own entry, since the list takes it too.
+// every size. The radius is its own entry, since the touch focus ring takes it too.
 const sizeClasses = computed(() => {
 	if (props.size === 'xs')
 		return { element: 'h-6 ps-2 pe-6 text-xs', radius: 'rounded', icon: 'end-2 text-2xs', label: 'text-xs' };
@@ -441,57 +369,19 @@ const sizeClasses = computed(() => {
 			/>
 		</div>
 
-		<!-- Drawn like a Menu panel, at the end of `<body>` so nothing clips it. The
-		     mousedown is stopped so a press on a row leaves focus on the control. -->
-		<Teleport v-if="open" to="body">
-			<ul
-				:id="listId"
-				ref="list"
-				role="listbox"
-				:aria-labelledby="props.label ? labelId : undefined"
-				:aria-label="props.label ? undefined : (attrs['aria-label'] as string | undefined)"
-				class="fixed z-50 m-0 list-none divide-y divide-solid divide-slate-200 overflow-x-hidden overflow-y-auto border border-solid border-slate-200 bg-white p-0 font-sans shadow-xl"
-				:class="sizeClasses.radius"
-				:style="position"
-				@mousedown.prevent
-			>
-				<li
-					v-for="(group, at) in groups"
-					:key="at"
-					:role="group.label === undefined ? 'none' : 'group'"
-					:aria-label="group.label"
-				>
-					<div v-if="group.label !== undefined" aria-hidden="true" class="px-6 pt-4 pb-1 text-2xs font-extrabold text-slate-500">
-						{{ group.label }}
-					</div>
-					<ul role="none" class="m-0 list-none divide-y divide-solid divide-slate-200 p-0">
-						<!-- The ring is inset, since the list clips its overflow and would
-						     cut off one drawn outside the row. -->
-						<li
-							v-for="{ option, index } in group.rows"
-							:id="`${listId}-${index}`"
-							:key="index"
-							role="option"
-							:aria-selected="index === selectedIndex"
-							:aria-disabled="option.disabled ? true : undefined"
-							class="flex cursor-pointer items-center justify-between gap-2 px-6 py-4 text-xs font-semibold whitespace-nowrap text-black outline-blue-600 transition-colors active:bg-slate-100"
-							:class="[
-								index === active ? 'bg-slate-50' : 'bg-white',
-								{
-									'outline-2 -outline-offset-2': keyed && index === active,
-									'pointer-events-none opacity-50': option.disabled,
-								},
-							]"
-							@click="pick(index)"
-							@pointermove="point(index)"
-						>
-							<span class="truncate">{{ option.label }}</span>
-							<Icon v-if="index === selectedIndex" name="fa-solid fa-check" />
-						</li>
-					</ul>
-				</li>
-			</ul>
-		</Teleport>
+		<OptionList
+			:id="listId"
+			:open="open"
+			:anchor="control"
+			:groups="groups"
+			:selected="selectedIndex"
+			:active="active"
+			:keyed="keyed"
+			:labelledby="props.label ? labelId : undefined"
+			:label="attrs['aria-label'] as string | undefined"
+			@pick="pick"
+			@point="point"
+		/>
 
 		<div
 			v-if="props.error"
