@@ -67,7 +67,7 @@ The `options` prop takes an array of `{ value, label }`. An option can also carr
   </div>
 </Card>
 
-An entry with a `label` and `options` of its own is a group. Its label heads its options in the list and can't be chosen. A first option with an empty value stands in for no choice at all.
+An entry with a `label` and `options` of its own is a group. Its label heads its options in the list and can't be chosen. When the list scrolls, the label stays at the top until its last option has passed. A first option with an empty value stands in for no choice at all.
 
 <Card surface="glass">
   <div class="not-prose">
@@ -259,4 +259,4 @@ The boundary doesn't. The border runs 1.2:1 against the white fill, well short o
 
 The placeholder is the value color at half strength, the same as an [Input](/docs/components/input)'s. It runs 3.4:1 on white, which is under AA.
 
-The rows of the list are a [Menu](/docs/components/menu#contrast)'s rows and clear AA the same way. A group label is slate-500 on white, at 4.8:1. A disabled option runs at 3.9:1, which is under AA for text. Disabled controls are exempt, and the row can't be chosen either way.
+The rows of the list are a [Menu](/docs/components/menu#contrast)'s rows and clear AA the same way. A group label is slate-600 on a slate-100 band, at 6.9:1. A disabled option runs at 3.9:1, which is under AA for text. Disabled controls are exempt, and the row can't be chosen either way.

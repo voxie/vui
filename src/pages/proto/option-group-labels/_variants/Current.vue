@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The baseline: the list as @ui/OptionList.vue draws it today, unchanged.
+// The baseline: the list as @ui/OptionList.vue drew it before Sticky band shipped.
 import Row from '../_Row.vue';
 import { EMPTY, PANEL, listEmits, listProps, useList } from '../_list.ts';
 

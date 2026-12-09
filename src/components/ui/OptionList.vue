@@ -47,6 +47,10 @@ let stopPlacing: (() => void) | undefined;
 const top = computed(() => (props.groups[0]?.label === undefined ? props.groups[0]?.rows[0]?.index : undefined));
 const bottom = computed(() => props.groups.at(-1)?.rows.at(-1)?.index);
 
+// A group label pins to the top of the list, so the list scrolls a row clear
+// of it. The padding is the label's height.
+const headed = computed(() => props.groups.some((group) => group.label !== undefined));
+
 const reveal = () => document.getElementById(`${props.id}-${props.active}`)?.scrollIntoView({ block: 'nearest' });
 
 const place = async () => {
@@ -105,7 +109,8 @@ onBeforeUnmount(() => stopPlacing?.());
 			role="listbox"
 			:aria-labelledby="props.labelledby"
 			:aria-label="props.labelledby ? undefined : props.label"
-			class="fixed z-50 m-0 list-none scroll-py-(--corner) divide-y divide-solid divide-slate-200 overflow-x-hidden overflow-y-auto border border-solid border-slate-200 bg-white p-0 font-sans shadow-xl"
+			class="fixed z-50 m-0 list-none scroll-pb-(--corner) divide-y divide-solid divide-slate-200 overflow-x-hidden overflow-y-auto border border-solid border-slate-200 bg-white p-0 font-sans shadow-xl"
+			:class="headed ? 'scroll-pt-8' : 'scroll-pt-(--corner)'"
 			:style="[position, { borderRadius: radius, '--corner': `calc(${radius} - 1px)` }]"
 			@mousedown.prevent
 		>
@@ -115,7 +120,11 @@ onBeforeUnmount(() => stopPlacing?.());
 				:role="group.label === undefined ? 'none' : 'group'"
 				:aria-label="group.label"
 			>
-				<div v-if="group.label !== undefined" aria-hidden="true" class="px-6 pt-4 pb-1 text-2xs font-extrabold text-slate-500">
+				<div
+					v-if="group.label !== undefined"
+					aria-hidden="true"
+					class="sticky top-0 z-10 border-0 border-b border-solid border-slate-200 bg-slate-100 px-6 py-2 text-2xs font-extrabold text-slate-600"
+				>
 					{{ group.label }}
 				</div>
 				<ul role="none" class="m-0 list-none divide-y divide-solid divide-slate-200 p-0">
