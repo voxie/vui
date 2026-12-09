@@ -1,1 +1,0 @@
-function e(e){let t=[],n=0;for(let r of e){let e=t.at(-1);`options`in r?t.push({label:r.label,rows:r.options.map(e=>({option:e,index:n++}))}):e&&e.label===void 0?e.rows.push({option:r,index:n++}):t.push({rows:[{option:r,index:n++}]})}return t}export{e as t};
