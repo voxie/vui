@@ -1,0 +1,12 @@
+---
+// A prototype, not part of the site: thirteen ways to draw a group label in the
+// list a Select and a Combobox open, behind a picker. Nothing outside this
+// folder imports from it, and the folder goes once one is chosen.
+import TestPageLayout from '@layouts/TestPageLayout.astro';
+import Harness from './_Harness.vue';
+---
+
+<TestPageLayout title="Option group labels">
+	{/* Client only: the picker reads its variant from the URL before it renders. */}
+	<Harness client:only="vue" />
+</TestPageLayout>
