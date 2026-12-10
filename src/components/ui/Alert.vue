@@ -125,7 +125,8 @@ const slots = defineSlots<{
 const hasDescription = computed(() => Boolean(slots.description));
 
 // An action button makes the header row 32px tall, so the description takes a
-// bottom margin to balance the space it opens above.
+// bottom margin to balance the space it opens above. Stacked, the buttons leave
+// that row and the margin goes with them.
 const hasActions = computed(() => Boolean(slots.actions));
 
 const classes = computed(() => [
@@ -142,56 +143,69 @@ function close(): void {
 </script>
 
 <template>
-  <!-- Three columns: icon, message, buttons. The description starts in the
-       message column, so it lines up with the title whatever the icon's width. -->
+  <!-- The root is the container the layout measures, so the grid sits one level in.
+       Every `@max-lg/alert` class is the stacked layout, for under 32rem of room. -->
   <div
     v-if="open"
     role="alert"
-    class="grid w-full grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-2xl border border-solid p-4 font-sans text-sm"
+    class="@container/alert w-full rounded-2xl border border-solid p-4 font-sans text-sm"
     :class="classes"
   >
-    <div
-      class="flex items-center"
-      :class="iconClasses[props.color]"
-    >
-      <slot name="icon">
-        <Icon name="fa-solid fa-circle-exclamation" />
-      </slot>
-    </div>
-
-    <!-- The message, which is the title once there is a description under it. -->
-    <div class="leading-none">
-      <slot />
-    </div>
-
-    <div class="flex items-center gap-0.5">
+    <!-- Three columns: icon, message, buttons. The description starts in the
+         message column, so it lines up with the title whatever the icon's width. -->
+    <div class="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 @max-lg/alert:items-start">
+      <!-- Stacked, the icon centers on the title's first line. -->
       <div
-        v-if="$slots.actions"
-        class="flex items-center gap-2"
+        class="flex items-center"
+        :class="[iconClasses[props.color], props.dismissible ? '@max-lg/alert:h-8' : '@max-lg/alert:h-3.5']"
       >
-        <slot name="actions" />
+        <slot name="icon">
+          <Icon name="fa-solid fa-circle-exclamation" />
+        </slot>
       </div>
 
-      <!-- The same button Modal closes with. It reads the surface the alert provides.
-           Multiply sinks its hover fill into the tint; on slate the grey already matches. -->
-      <Button
-        v-if="props.dismissible"
-        color="transparent"
-        size="sm"
-        aria-label="Dismiss"
-        :class="{ 'mix-blend-multiply': props.color !== 'slate' }"
-        @click="close"
+      <!-- The message, which is the title once there is a description under it. Stacked, it
+           wraps at 20px a line, and the margins hold a single line to its unstacked height. -->
+      <div
+        class="leading-none @max-lg/alert:leading-5"
+        :class="props.dismissible ? '@max-lg/alert:my-1.5' : '@max-lg/alert:col-span-2 @max-lg/alert:-my-0.75'"
       >
-        <Icon name="fa-solid fa-xmark" />
-      </Button>
-    </div>
+        <slot />
+      </div>
 
-    <div
-      v-if="hasDescription"
-      class="col-span-2 col-start-2 mt-2 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5"
-      :class="[bodyClasses[props.color], { 'mb-2': hasActions }]"
-    >
-      <slot name="description" />
+      <!-- Stacked, this box dissolves. The close button stays on the title's
+           row and the actions take the row under the description. -->
+      <div class="flex items-center gap-0.5 @max-lg/alert:contents">
+        <!-- The `*:` classes let a label wider than the row wrap inside its button. -->
+        <div
+          v-if="$slots.actions"
+          class="flex items-center gap-2 @max-lg/alert:col-span-2 @max-lg/alert:col-start-2 @max-lg/alert:row-start-3 @max-lg/alert:mt-3 @max-lg/alert:flex-wrap @max-lg/alert:*:h-auto @max-lg/alert:*:min-h-8 @max-lg/alert:*:max-w-full @max-lg/alert:*:py-1.5 @max-lg/alert:*:whitespace-normal"
+        >
+          <slot name="actions" />
+        </div>
+
+        <!-- The same button Modal closes with. It reads the surface the alert provides.
+             Multiply sinks its hover fill into the tint; on slate the grey already matches. -->
+        <Button
+          v-if="props.dismissible"
+          color="transparent"
+          size="sm"
+          aria-label="Dismiss"
+          class="@max-lg/alert:col-start-3 @max-lg/alert:row-start-1"
+          :class="{ 'mix-blend-multiply': props.color !== 'slate' }"
+          @click="close"
+        >
+          <Icon name="fa-solid fa-xmark" />
+        </Button>
+      </div>
+
+      <div
+        v-if="hasDescription"
+        class="col-span-2 col-start-2 mt-2 @max-lg/alert:row-start-2 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5"
+        :class="[bodyClasses[props.color], { 'mb-2 @max-lg/alert:mb-0': hasActions }]"
+      >
+        <slot name="description" />
+      </div>
     </div>
   </div>
 </template>

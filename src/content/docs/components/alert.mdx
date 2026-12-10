@@ -8,6 +8,7 @@ import Card from '@ui/Card.vue';
 import AlertDismissExample from '@site/AlertDismissExample.vue';
 import AlertActionsExample from '@site/AlertActionsExample.vue';
 import AlertDescriptionExample from '@site/AlertDescriptionExample.vue';
+import AlertNarrowExample from '@site/AlertNarrowExample.vue';
 
 An alert is a message that sits in the page, for something the reader needs to know about the screen they are on. It fills the width of its container and stays until it is dismissed or its parent removes it. It has a `role` of `alert`, so a screen reader announces it when it appears.
 
@@ -105,6 +106,22 @@ The `description` slot puts a body under the message. The message becomes the ti
 </Card>
 
 Both are slots rather than props, so part of the title can be bold, or carry a badge.
+
+### Narrow containers
+
+An alert measures its own width, not the window's. Under 546px wide, which is 32rem inside its padding, the actions move to a row of their own under the message and the description. That row starts where the title starts, and the close button stays at the top right.
+
+The second set below is the first in a 280px box. Drag the corner of the box to resize it.
+
+<Card>
+  <div class="not-prose">
+    <AlertNarrowExample />
+  </div>
+</Card>
+
+Buttons that don't fit on one line wrap onto the next. A label longer than the line wraps inside its button.
+
+An alert fills its container and can't push it wider. Inside a parent that shrinks to fit its contents, such as an inline-flex row, the alert collapses to its padding. Give that parent a width.
 
 ### Icon
 
