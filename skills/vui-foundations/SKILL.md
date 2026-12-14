@@ -95,7 +95,7 @@ Headings are `font-extrabold`, and `font-semibold` when nested or sitting back. 
 | lg | `h-12 px-5 text-sm rounded-xl` |
 | xl | `h-16 px-8 text-sm rounded-2xl` |
 
-Slate is the default fill and follows the one-rung table above. Reach for a color only when the button earns it. Outline drops the fill and keeps the border. White has no border and needs a colored or dark surface, or a shadow. Transparent has no fill until hover. Disabled is `opacity-50` with pointer events off. When a card, bar, or modal ends in two buttons, the primary goes on the right and fills the width, the secondary sits left at its own width.
+Slate is the default fill and follows the one-rung table above. Reach for a color only when the button earns it. Outline drops the fill and keeps the border. White has no border and needs a colored or dark surface, or a shadow. Transparent has no fill until hover. Disabled is `opacity-50` with pointer events off. When a card, bar, or modal ends in two buttons, the primary goes on the right and fills the width, the secondary sits left at its own width. An alert holds one button, at `sm`.
 
 ## Icons
 
@@ -136,6 +136,7 @@ Full component: `/docs/components/summary-card`.
 - Every neutral control is one rung from its background, and its label carries the contrast.
 - Each accent appears at 300 (control) or the 100 tint (label), never elsewhere.
 - One sky primary action per screen. Good is sky, not green.
+- An alert has one action at most, an `sm` button in its color.
 - Default text is `text-sm`. No all caps. Corners are `rounded-2xl` on cards, `rounded-xl` on default buttons.
 - Icons are `fa-solid` or `fa-regular` only, sized with text utilities.
 - A disclosure's chevron sits at the end of its control, points down while closed and up while open, and its block opens over 200ms.

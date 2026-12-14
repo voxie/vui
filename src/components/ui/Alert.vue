@@ -152,34 +152,36 @@ function close(): void {
     :class="classes"
   >
     <!-- Three columns: icon, message, buttons. The description starts in the
-         message column, so it lines up with the title whatever the icon's width. -->
+         message column, so it lines up with the title whatever the icon's width.
+         Stacked, the rows are icon and close button, message, description, actions. -->
     <div class="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 @max-lg/alert:items-start">
-      <!-- Stacked, the icon centers on the title's first line. -->
+      <!-- Stacked, the icon centers on the close button, and the row moves up
+           8px so both sit in the alert's top corners. -->
       <div
-        class="flex items-center"
-        :class="[iconClasses[props.color], props.dismissible ? '@max-lg/alert:h-8' : '@max-lg/alert:h-3.5']"
+        class="flex items-center @max-lg/alert:row-start-1"
+        :class="[iconClasses[props.color], props.dismissible ? '@max-lg/alert:-mt-2 @max-lg/alert:h-8' : '@max-lg/alert:mt-px @max-lg/alert:h-3.5']"
       >
         <slot name="icon">
           <Icon name="fa-solid fa-circle-exclamation" />
         </slot>
       </div>
 
-      <!-- The message, which is the title once there is a description under it. Stacked, it
-           wraps at 20px a line, and the margins hold a single line to its unstacked height. -->
+      <!-- The message, which is the title once there is a description under it.
+           Stacked, it runs the full width and wraps at 20px a line. -->
       <div
-        class="leading-none @max-lg/alert:leading-5"
-        :class="props.dismissible ? '@max-lg/alert:my-1.5' : '@max-lg/alert:col-span-2 @max-lg/alert:-my-0.75'"
+        class="leading-none @max-lg/alert:col-span-full @max-lg/alert:row-start-2 @max-lg/alert:leading-5"
+        :class="props.dismissible ? '@max-lg/alert:mt-0.5' : '@max-lg/alert:mt-2.75'"
       >
         <slot />
       </div>
 
-      <!-- Stacked, this box dissolves. The close button stays on the title's
+      <!-- Stacked, this box dissolves. The close button stays on the icon's
            row and the actions take the row under the description. -->
       <div class="flex items-center gap-0.5 @max-lg/alert:contents">
         <!-- The `*:` classes let a label wider than the row wrap inside its button. -->
         <div
           v-if="$slots.actions"
-          class="flex items-center gap-2 @max-lg/alert:col-span-2 @max-lg/alert:col-start-2 @max-lg/alert:row-start-3 @max-lg/alert:mt-3 @max-lg/alert:flex-wrap @max-lg/alert:*:h-auto @max-lg/alert:*:min-h-8 @max-lg/alert:*:max-w-full @max-lg/alert:*:py-1.5 @max-lg/alert:*:whitespace-normal"
+          class="flex items-center gap-2 @max-lg/alert:col-span-full @max-lg/alert:row-start-4 @max-lg/alert:mt-3 @max-lg/alert:flex-wrap @max-lg/alert:*:h-auto @max-lg/alert:*:min-h-8 @max-lg/alert:*:max-w-full @max-lg/alert:*:py-1.5 @max-lg/alert:*:whitespace-normal"
         >
           <slot name="actions" />
         </div>
@@ -191,7 +193,7 @@ function close(): void {
           color="transparent"
           size="sm"
           aria-label="Dismiss"
-          class="@max-lg/alert:col-start-3 @max-lg/alert:row-start-1"
+          class="@max-lg/alert:col-start-3 @max-lg/alert:row-start-1 @max-lg/alert:-mt-2 @max-lg/alert:-mr-2"
           :class="{ 'mix-blend-multiply': props.color !== 'slate' }"
           @click="close"
         >
@@ -201,7 +203,7 @@ function close(): void {
 
       <div
         v-if="hasDescription"
-        class="col-span-2 col-start-2 mt-2 @max-lg/alert:row-start-2 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5"
+        class="col-span-2 col-start-2 mt-2 @max-lg/alert:col-span-full @max-lg/alert:row-start-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5"
         :class="[bodyClasses[props.color], { 'mb-2 @max-lg/alert:mb-0': hasActions }]"
       >
         <slot name="description" />
