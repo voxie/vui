@@ -8,6 +8,7 @@ import Card from '@ui/Card.vue';
 import AlertDismissExample from '@site/AlertDismissExample.vue';
 import AlertActionsExample from '@site/AlertActionsExample.vue';
 import AlertDescriptionExample from '@site/AlertDescriptionExample.vue';
+import AlertNarrowExample from '@site/AlertNarrowExample.vue';
 
 An alert is a message that sits in the page, for something the reader needs to know about the screen they are on. It fills the width of its container and stays until it is dismissed or its parent removes it. It has a `role` of `alert`, so a screen reader announces it when it appears.
 
@@ -76,7 +77,7 @@ The close button is on by default. Pressing it hides the alert and emits `close`
 
 ### Actions
 
-The `actions` slot sits between the message and the close button. It holds a [Button](/docs/components/button) or two. Only `sm` buttons go in an alert. A larger one makes the alert taller than the ones around it, and stacked alerts should read as one height.
+The `actions` slot sits between the message and the close button. It holds one [Button](/docs/components/button). An alert carries one action. The button is always `sm`. A larger one makes the alert taller than the ones around it, and stacked alerts should read as one height.
 
 The button takes the alert's color, so the two read as one thing. The alert announces its fill to the slot the way a [Card](/docs/components/card) does, so a slate button on a slate alert steps up to slate-300 instead of vanishing into the fill.
 
@@ -105,6 +106,18 @@ The `description` slot puts a body under the message. The message becomes the ti
 </Card>
 
 Both are slots rather than props, so part of the title can be bold, or carry a badge.
+
+### Narrow containers
+
+An alert measures its own width, not the window's. Under 546px wide, which is 32rem inside its padding, it stacks. The icon and the close button take the top row, one in each corner. The message, the description, and the button each take a row under that, and all three start at the alert's left edge.
+
+The alerts below are 280px wide. Drag the corner of the card to resize it.
+
+<AlertNarrowExample />
+
+A label longer than the line wraps inside its button.
+
+An alert fills its container and can't push it wider. Inside a parent that shrinks to fit its contents, such as an inline-flex row, the alert collapses to its padding. Give that parent a width.
 
 ### Icon
 
