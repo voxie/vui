@@ -186,14 +186,14 @@ function close(): void {
           <slot name="actions" />
         </div>
 
-        <!-- The same button Modal closes with. It reads the surface the alert provides.
-             Multiply sinks its hover fill into the tint; on slate the grey already matches. -->
+        <!-- A square `sm` button, so the icon sits the same distance from the top
+             edge as the end edge. It reads the surface the alert provides. Multiply sinks its hover fill into the tint; on slate the grey already matches. -->
         <Button
           v-if="props.dismissible"
           color="transparent"
           size="sm"
           aria-label="Dismiss"
-          class="@max-lg/alert:col-start-3 @max-lg/alert:row-start-1 @max-lg/alert:-mt-2 @max-lg/alert:-mr-2"
+          class="w-8 shrink-0 px-0! @max-lg/alert:col-start-3 @max-lg/alert:row-start-1 @max-lg/alert:-mt-2 @max-lg/alert:-mr-2"
           :class="{ 'mix-blend-multiply': props.color !== 'slate' }"
           @click="close"
         >
